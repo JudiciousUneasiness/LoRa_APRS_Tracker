@@ -335,7 +335,7 @@ void Configuration::setDefaultValues() {
         bluetooth.useKISS           = true;
     #endif
 
-    for (int j = 0; j < 4; j++) {
+    for (int j = 0; j < 5; j++) {
         LoraType loraType;
         switch (j) {
             case 0:
@@ -354,9 +354,14 @@ void Configuration::setDefaultValues() {
                 loraType.codingRate4         = 5;
                 break;
             case 3:
-                loraType.frequency           = 915000000;
-                loraType.spreadingFactor     = 12;
-                loraType.codingRate4         = 5;
+                loraType.frequency           = 925300000;
+                loraType.spreadingFactor     = 9;
+                loraType.codingRate4         = 7;
+                break;
+            case 4:
+                loraType.frequency           = 438600000;
+                loraType.spreadingFactor     = 9;
+                loraType.codingRate4         = 7;
                 break;
         }
         loraType.signalBandwidth    = 125000;

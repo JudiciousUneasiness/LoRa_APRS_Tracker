@@ -109,10 +109,17 @@
 			"power": 20
 		},
 		{
-			"frequency": 915000000,
-			"spreadingFactor": 12,
+			"frequency": 925300000,
+			"spreadingFactor": 9,
 			"signalBandwidth": 125000,
-			"codingRate4": 5,
+			"codingRate4": 7,
+			"power": 20
+		},
+		{
+			"frequency": 438600000,
+			"spreadingFactor": 9,
+			"signalBandwidth": 125000,
+			"codingRate4": 7,
 			"power": 20
 		}
 	],

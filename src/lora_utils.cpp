@@ -87,7 +87,8 @@ namespace LoRa_Utils {
             case 0: loraCountryFreq = "EU/WORLD"; break;
             case 1: loraCountryFreq = "POLAND"; break;
             case 2: loraCountryFreq = "UK"; break;
-            case 3: loraCountryFreq = "US"; break;
+            case 3: loraCountryFreq = "US 915"; break;
+            case 4: loraCountryFreq = "US 440"; break;
         }
         String currentLoRainfo = "LoRa ";
         currentLoRainfo += loraCountryFreq;
