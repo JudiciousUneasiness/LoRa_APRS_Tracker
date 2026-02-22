@@ -174,6 +174,7 @@ namespace WEB_Utils {
         Config.sendAltitude                     = request->hasParam("sendAltitude", true);
         Config.disableGPS                       = request->hasParam("disableGPS", true);        
         Config.simplifiedTrackerMode            = request->hasParam("simplifiedTrackerMode", true);
+        Config.useImperial                      = request->hasParam("useImperial", true);
 
         //  Display
         Config.display.ecoMode                  = request->hasParam("display.ecoMode", true);

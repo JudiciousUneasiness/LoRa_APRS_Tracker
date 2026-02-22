@@ -181,6 +181,7 @@ function loadSettings(settings) {
     document.getElementById("display.turn180").checked                  = settings.display.turn180;
     document.getElementById("display.timeout").value                    = settings.display.timeout;
     document.getElementById("display.showSymbol").checked               = settings.display.showSymbol;
+    document.getElementById("useImperial").checked = settings.useImperial;
     DisplayEcoModeCheckbox.checked  = settings.display.ecoMode;
     DisplayTimeout.disabled         = !DisplayEcoModeCheckbox.checked;
 

@@ -473,7 +473,11 @@ namespace MENU_Utils {
                     if (lastReceivedPacket.type == 0 || lastReceivedPacket.type == 4) {      // gps and Mic-E gps
 
                         char bufferCourseSpeedAltitude[24];
+                    if (Config.useImperial) {
+                        sprintf(bufferCourseSpeedAltitude, "A=%04dft%3dmph %3d", (int)(lastReceivedPacket.altitude * 3.28084), (int)(lastReceivedPacket.speed * 0.621371), lastReceivedPacket.course);
+                    } else {
                         sprintf(bufferCourseSpeedAltitude, "A=%04dm %3dkm/h %3d", lastReceivedPacket.altitude, lastReceivedPacket.speed, lastReceivedPacket.course);
+                    }
                         String courseSpeedAltitude = String(bufferCourseSpeedAltitude);
 
                         double distanceKm = TinyGPSPlus::distanceBetween(gps.location.lat(), gps.location.lng(), lastReceivedPacket.latitude, lastReceivedPacket.longitude) / 1000.0;
@@ -482,7 +486,8 @@ namespace MENU_Utils {
                         String pathDec = (lastReceivedPacket.path.length() > 14) ? "P:" : "PATH:  ";
                         pathDec += lastReceivedPacket.path;
 
-                        displayShow(firstLineDecoder, "GPS " + String(lastReceivedPacket.latitude,3) + " " + String(lastReceivedPacket.longitude,3), courseSpeedAltitude, "D:" + String(distanceKm) + "km    " + String(courseTo,0), pathDec, "< RSSI:" + String(lastReceivedPacket.rssi) + " SNR:" + String(lastReceivedPacket.snr));
+                        displayShow(firstLineDecoder, "GPS " + String(lastReceivedPacket.latitude,3) + " " + String(lastReceivedPacket.longitude,3), courseSpeedAltitude, "D:" + String(Config.useImperial ? distanceKm * 0.621371 : distanceKm) + (Config.useImperial ? "mi    " : "km    ") + String(courseTo,0)
+                        , pathDec, "< RSSI:" + String(lastReceivedPacket.rssi) + " SNR:" + String(lastReceivedPacket.snr));
                     } else if (lastReceivedPacket.type == 1) {    // message
                         displayShow(firstLineDecoder, "ADDRESSEE: " + lastReceivedPacket.addressee, "MSG:  " + lastReceivedPacket.payload, "", "", "< RSSI:" + String(lastReceivedPacket.rssi) + " SNR:" + String(lastReceivedPacket.snr));
                     } else if (lastReceivedPacket.type == 2) {    // status
@@ -769,12 +774,14 @@ namespace MENU_Utils {
                         thirdRowMainMenu += "--";
                     }
 
-                    String fourthRowAlt = String(gps.altitude.meters(),0);
+                    float altVal = Config.useImperial ? gps.altitude.feet() : gps.altitude.meters();
+                    String fourthRowAlt = String(altVal,0);
                     fourthRowAlt.trim();
                     for (int a = fourthRowAlt.length(); a < 4; a++) {
                         fourthRowAlt = " " + fourthRowAlt;
                     }
-                    String fourthRowSpeed = String(gps.speed.kmph(),0);
+                    float speedVal = Config.useImperial ? gps.speed.mph() : gps.speed.kmph();
+                    String fourthRowSpeed = String(speedVal,0);
                     fourthRowSpeed.trim();
                     for (int b = fourthRowSpeed.length(); b < 3; b++) {
                         fourthRowSpeed = " " + fourthRowSpeed;
@@ -790,9 +797,9 @@ namespace MENU_Utils {
                     }
                     fourthRowMainMenu = "A=";
                     fourthRowMainMenu += fourthRowAlt;
-                    fourthRowMainMenu += "m  ";
+                    fourthRowMainMenu += (Config.useImperial ? "ft  " : "m  ");
                     fourthRowMainMenu += fourthRowSpeed;
-                    fourthRowMainMenu += "km/h  ";
+                    fourthRowMainMenu += (Config.useImperial ? "mph  " : "km/h  ");
                     fourthRowMainMenu += fourthRowCourse;
                     if (Config.telemetry.active && (time_now % 10 < 5) && wxModuleType != 0) {
                         fourthRowMainMenu = WX_Utils::readDataSensor(1);

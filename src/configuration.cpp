@@ -120,6 +120,7 @@ bool Configuration::writeFile() {
         data["other"]["standingUpdateTime"]         = standingUpdateTime;
         data["other"]["sendAltitude"]               = sendAltitude;
         data["other"]["disableGPS"]                 = disableGPS;
+        data["other"]["useImperial"]                = useImperial;
         data["other"]["email"]                      = email;
 
         serializeJson(data, configFile);
@@ -274,6 +275,7 @@ bool Configuration::readFile() {
             !data["other"].containsKey("standingUpdateTime") ||
             !data["other"].containsKey("sendAltitude") ||
             !data["other"].containsKey("disableGPS") ||
+            !data["other"].containsKey("useImperial") ||
             !data["other"].containsKey("email")) needsRewrite = true;
         simplifiedTrackerMode           = data["other"]["simplifiedTrackerMode"] | false;
         sendCommentAfterXBeacons        = data["other"]["sendCommentAfterXBeacons"] | 10;
@@ -284,6 +286,7 @@ bool Configuration::readFile() {
         sendAltitude                    = data["other"]["sendAltitude"] | true;
         disableGPS                      = data["other"]["disableGPS"] | false;
         email                           = data["other"]["email"] | "";
+        useImperial                     = data["other"]["useImperial"] | false;
 
         configFile.close();
 
@@ -406,6 +409,7 @@ void Configuration::setDefaultValues() {
     standingUpdateTime              = 15;
     sendAltitude                    = true;
     disableGPS                      = false;
+    useImperial                     = false;
     email                           = "";
 
     Serial.println("New Data Created... All is Written!");

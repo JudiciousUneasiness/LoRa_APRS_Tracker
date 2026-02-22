@@ -141,6 +141,8 @@ public:
     int     standingUpdateTime;
     bool    sendAltitude;
     bool    disableGPS;
+    bool    useImperial;
+
 
     void setDefaultValues();
     bool writeFile();

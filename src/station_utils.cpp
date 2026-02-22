@@ -95,7 +95,8 @@ namespace STATION_Utils {
 
     String getNearStation(uint8_t position) {
         if (nearbyStations[position].callsign == "") return "";
-        return nearbyStations[position].callsign + "> " + String(nearbyStations[position].distance,2) + "km " + String(nearbyStations[position].course);
+        float dist = Config.useImperial ? nearbyStations[position].distance * 0.621371f : nearbyStations[position].distance;
+        return nearbyStations[position].callsign + "> " + String(dist,2) + (Config.useImperial ? "mi " : "km ") + String(nearbyStations[position].course);
     }
 
     void deleteListenedStationsByTime() {
